@@ -1,0 +1,80 @@
+/* 基础样式：配色与字号变量、重置、排版、通用工具类 */
+:root {
+  --paper: #F7F1E6;
+  --card: #FFFCF6;
+  --ink: #2A2019;
+  --ink-2: #5C4E43;
+  --ink-3: #85766A;
+  --line: #E7DCCB;
+  --line-2: #D9CBB6;
+  --forest: #1F4A37;
+  --leaf: #2F6A4F;
+  --leaf-soft: #E2EEE5;
+  --clay: #C0583A;
+  --clay-soft: #F8E1D6;
+  --honey: #B97F10;
+  --honey-soft: #FBEDCD;
+  --gold: #E9C46A;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+
+  /* 字号阶梯：12 / 14 / 16 / 19 / 24 / 32 */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.1875rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 18px -10px rgba(60, 40, 20, 0.18);
+  --gap: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--fs-md)/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.2; }
+h1 { font-family: var(--serif); font-size: var(--fs-2xl); letter-spacing: -0.01em; }
+h2 { font-family: var(--serif); font-size: var(--fs-lg); }
+h3 { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+p { margin: 0 0 0.75em; }
+
+a { color: var(--leaf); }
+a:hover { color: var(--forest); }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+button, input, select { font: inherit; color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 50;
+  background: var(--gold); color: var(--ink); padding: 8px 14px; border-radius: 8px; font-weight: 600;
+}
+.skip-link:focus { top: 10px; }
+
+.muted { color: var(--ink-2); }
+.small { font-size: var(--fs-sm); }
+.nowrap { white-space: nowrap; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.pos { color: var(--leaf); }
+.neg { color: var(--clay); }
+.text-over { color: var(--clay); font-weight: 600; font-size: var(--fs-sm); }
+.text-near { color: var(--honey); font-weight: 600; font-size: var(--fs-sm); }
+.num { text-align: right; white-space: nowrap; }
